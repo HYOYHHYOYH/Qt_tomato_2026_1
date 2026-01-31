@@ -1,0 +1,29 @@
+auboi5.cpp：void CutTargetStem(RSHD rshd, int signal)函数
+	问题1：	//RobotToolDO, "T_DI/O_01";
+			//RobotToolDO, "T_DI/O_03";	
+			代码是否有效，为什么没有显式绑定到TOOL_DIGITAL_IO_1和TOOL_DIGITAL_IO_3就能使用
+
+	问题2：默认情况下这2个输出口是高电平24v还是低电平0v
+
+	问题3：IO_STATUS_INVALID之后，对应的输出口是高电平还是低电平
+
+	问题3：IO_STATUS_VALID是高电平还是低电平
+
+	疑问：
+	1：默认情况下2个输出口是低电平0v，rs_set_tool_do_status(rshd, "T_DI/O_01", IO_STATUS_INVALID)之后表示该口变为了24v，之后电机运行
+	2秒Sleep(2000)，之后再rs_set_tool_do_status(rshd, "T_DI/O_01", IO_STATUS_VALID)置为0v，电机停止运行
+
+	2：默认情况下2个输出口是低电平0v，rs_set_tool_do_status(rshd, "T_DI/O_01", IO_STATUS_INVALID)之后表示该口变为了0v，之后保持该状态
+	2秒Sleep(2000)，之后再rs_set_tool_do_status(rshd, "T_DI/O_01", IO_STATUS_VALID)置为24v，之后电机运行
+
+	3：默认情况下2个输出口是高电平24v，rs_set_tool_do_status(rshd, "T_DI/O_01", IO_STATUS_INVALID)之后表示该口变为了24v，之后保持该状态
+	2秒Sleep(2000)，之后再rs_set_tool_do_status(rshd, "T_DI/O_01", IO_STATUS_VALID)置为0v，之后电机运行
+
+	4：默认情况下2个输出口是高电平24v，rs_set_tool_do_status(rshd, "T_DI/O_01", IO_STATUS_INVALID)之后表示该口变为了0v，之后电机运行
+	2秒Sleep(2000)，之后再rs_set_tool_do_status(rshd, "T_DI/O_01", IO_STATUS_VALID)置为24v，电机停止运行
+
+
+QtDialog.h：void EmergencyStop()函数
+	问题1：只含机械臂的急停，未实现轨道车的急停
+
+	
