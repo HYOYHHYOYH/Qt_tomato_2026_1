@@ -1,0 +1,37 @@
+<RCC>
+    <qresource prefix="/Qttomato">
+        <file>Resources/IP MAC绑定_天堤.png</file>
+        <file>Resources/本地.png</file>
+        <file>Resources/标定.png</file>
+        <file>Resources/采摘.png</file>
+        <file>Resources/采摘-2.png</file>
+        <file>Resources/登录.png</file>
+        <file>Resources/登录密 码.png</file>
+        <file>Resources/登录-密码.png</file>
+        <file>Resources/返 回.png</file>
+        <file>Resources/功能定义.svg</file>
+        <file>Resources/轨道.png</file>
+        <file>Resources/机器人.png</file>
+        <file>Resources/机器人机械手-[转换].png</file>
+        <file>Resources/机械手 (1).png</file>
+        <file>Resources/机械手.png</file>
+        <file>Resources/机械手.svg</file>
+        <file>Resources/急停.png</file>
+        <file>Resources/剪刀.png</file>
+        <file>Resources/结束.png</file>
+        <file>Resources/开始.png</file>
+        <file>Resources/连接.png</file>
+        <file>Resources/视频.png</file>
+        <file>Resources/手动-壹米滴答 (1).svg</file>
+        <file>Resources/手动-壹米滴答.svg</file>
+        <file>Resources/退出.png</file>
+        <file>Resources/系统初始化  (1).svg</file>
+        <file>Resources/系统初始化 .svg</file>
+        <file>Resources/相机.png</file>
+        <file>Resources/用户 (1).png</file>
+        <file>Resources/用户 (2).png</file>
+        <file>Resources/用户.png</file>
+        <file>Resources/转换.png</file>
+        <file>Resources/自动.svg</file>
+    </qresource>
+</RCC>

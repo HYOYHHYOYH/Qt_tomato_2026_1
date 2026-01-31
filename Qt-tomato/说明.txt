@@ -1,0 +1,42 @@
+﻿1、大多数工业机器人或运动控制类设备的通用步骤：
+	系统初始化  -->  创建连接上下文 / 设备实例  -->  连接设备  -->  设备状态检查 / 配置下发 / 控制操作
+	-->  断开连接  -->  清理上下文 / 反初始化
+
+
+2、串口驱动小车：
+	下机发送传数据至电脑的串口硬件接收缓冲区​（​​硬件驱动层的缓冲区，底层不可访问），
+	然后再从​驱动层的接收缓冲区拷贝数据至应用程序提供的缓冲区（ReturnRobotData），见agv.cpp中的
+	serial_read函数中的bool result = ReadFile(agv_hCom, str, size, &bytesRead, NULL)
+
+
+3、需要agv_worker原因：
+	AGV 类不是 QObject 子类因此不能使用信号槽，使用agv_worker是为了把底层的 AGV 控制类 适配到 Qt 的线程和信号槽模型中
+
+
+4、explicit作用：
+	explicit 是 C++ 中的一个关键字，用于防止构造函数发生隐式类型转换
+
+
+5、互斥锁：
+	防止多线程同时访问共享资源，导致数据竞争和不一致的问题
+	功能					说明
+	线程同步				保证多个线程对共享资源的访问是有序的
+	防止数据竞争			避免两个或多个线程同时修改共享数据，造成错误
+	保护临界区				临界区是指访问共享资源的代码段，互斥锁用来保护它
+
+
+6、互斥锁使用方法：
+	6.1：手动加锁/解锁
+		包含头文件[#include <mutex>] --> 定义一个互斥锁[std::mutex mtx] --> 加锁[mtx.lock()] --> 解锁[mtx.unlock()]
+		mtx.lock() 和 mtx.unlock() 中间的代码，就是互斥锁保护的“临界区”；所有在这个区间内访问的变量或资源，就是人为地让这把锁来保护的对象。
+		mtx.lock() 表示当前线程“占用了”这把锁,其他线程如果也调用 mtx.lock()，会被 阻塞等待，直到锁被释放
+
+
+	6.2：std::lock_guard：自动加锁、作用域结束自动解锁
+		包含头文件[#include <mutex>] --> 定义一个互斥锁[std::mutex mtx] --> 自动加锁、作用域结束自动解锁[std::lock_guard<std::mutex> lock(mtx);]
+		std::lock_guard<std::mutex> lock(mtx)解释：
+			std::lock_guard	一个模板类，自动管理锁      <std::mutex> 告诉它使用的锁类型是 std::mutex	lock 创建的锁对象名（局部变量）    (mtx) 把名为 mtx 的互斥锁传进去，立即加锁
+
+
+	6.3：std::unique_lock：可手动控制锁生命周期
+		包含头文件[#include <mutex>] --> 定义一个互斥锁[std::mutex mtx] --> std::unique_lock<std::mutex> lock(mtx) --> lock.unlock() --> lock.lock()
